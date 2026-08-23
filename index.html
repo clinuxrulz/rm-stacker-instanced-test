@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rm-stacker instanced ducks</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      #app {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #10131a;
+      }
+
+      #app {
+        position: relative;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      .hud {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 12px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .hud .left,
+      .hud .right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .hud button,
+      .hud input {
+        pointer-events: auto;
+        font: inherit;
+        font-size: 14px;
+        color: #e8ecf2;
+        background: #232a36;
+        border: 1px solid #39414f;
+        border-radius: 8px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      .hud button:hover {
+        background: #2c3543;
+      }
+
+      .hud .hint {
+        font-size: 13px;
+        color: #8b95a5;
+      }
+
+      .status {
+        font-size: 13px;
+        color: #cdd4de;
+        background: #232a36;
+        border: 1px solid #39414f;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="hud">
+        <div class="left">
+          <button id="open">Open model…</button>
+          <input id="file" class="hidden" type="file" accept=".zip,application/zip" />
+          <span class="status" id="status">Waiting for a model…</span>
+        </div>
+        <div class="right">
+          <span class="hint">drag to orbit · scroll to zoom</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

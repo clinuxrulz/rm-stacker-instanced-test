@@ -1,0 +1,24 @@
+{
+  "name": "rm-stacker-instanced-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "serve": "vite preview",
+    "check-types": "tsc --noEmit",
+    "format": "prettier --write ."
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.4"
+  },
+  "dependencies": {
+    "@random-mesh/rmsl": "1.7.0",
+    "fast-png": "^8.0.0",
+    "jszip": "^3.10.1"
+  }
+}
